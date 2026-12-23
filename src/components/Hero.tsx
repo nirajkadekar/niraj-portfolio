@@ -1,8 +1,7 @@
 "use client";
 
-import { useRef } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
 import { ArrowDown, Download, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { lensInfo, profile, type Lens } from "@/data/content";
 import { lensColor, lenses, useLens } from "./lens";
@@ -153,9 +152,6 @@ export default function Hero() {
 
 function HeroVisual({ lens }: { lens: Lens }) {
   const reduce = useReducedMotion();
-  const box = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: box, offset: ["start start", "end start"] });
-  const photoY = useTransform(scrollYProgress, [0, 1], ["0%", "7%"]);
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
   const rx = useSpring(useTransform(my, [-0.5, 0.5], [5, -5]), { stiffness: 150, damping: 18 });
@@ -163,7 +159,6 @@ function HeroVisual({ lens }: { lens: Lens }) {
 
   return (
     <motion.div
-      ref={box}
       className="relative mx-auto w-full max-w-md [perspective:1200px] lg:max-w-none"
       initial={{ opacity: 0, scale: 0.96 }}
       animate={{ opacity: 1, scale: 1 }}
@@ -186,7 +181,6 @@ function HeroVisual({ lens }: { lens: Lens }) {
       />
       <motion.div style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }} className="relative">
       <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] border border-line">
-        <motion.div className="absolute inset-x-0 -top-[7%] bottom-0" style={{ y: photoY }}>
         <Image
           src={profile.photo}
           alt="Portrait of Niraj Kadekar"
@@ -195,9 +189,8 @@ function HeroVisual({ lens }: { lens: Lens }) {
           sizes="(min-width: 1024px) 40vw, 90vw"
           className="object-cover object-top"
         />
-        </motion.div>
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-transparent" />
-        <p className="absolute left-5 top-5 inline-flex items-center gap-1.5 rounded-full bg-ink/70 px-3 py-1 text-sm backdrop-blur">
+        <p className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-ink/70 px-2.5 py-0.5 text-xs backdrop-blur sm:left-5 sm:top-5 sm:px-3 sm:py-1 sm:text-sm">
           <MapPin size={14} aria-hidden /> {profile.location}
         </p>
       </div>
