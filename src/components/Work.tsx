@@ -34,7 +34,7 @@ export default function Work() {
       <div className="mx-auto max-w-page px-5 sm:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <Heading text="Selected work" />
+            <Heading text="Projects" />
             <p className="mt-3 max-w-lg text-mute">
               Real projects from college, my course and my job. Open any of them for the full story.
             </p>

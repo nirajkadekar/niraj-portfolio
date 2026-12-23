@@ -6,7 +6,7 @@ import { Download, Menu, X } from "lucide-react";
 import { profile } from "@/data/content";
 
 const links = [
-  { href: "#work", label: "Work" },
+  { href: "#work", label: "Projects" },
   { href: "#experience", label: "Experience" },
   { href: "#skills", label: "Skills" },
   { href: "#contact", label: "Contact" },
