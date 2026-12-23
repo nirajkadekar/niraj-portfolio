@@ -23,7 +23,7 @@ export default function Experience() {
           {/* line that draws itself as you scroll */}
           <motion.li role="presentation" aria-hidden className="absolute -left-px top-0 h-full w-0.5 origin-top list-none" style={{ scaleY: drawn, background: "var(--accent)" }} />
           {experience.map((e) => {
-            const match = e.lenses.includes(lens);
+            const match = lens === "all" || e.lenses.includes(lens);
             return (
               <li key={e.org + e.when} className="relative pb-10 pl-8 last:pb-0">
                 <span

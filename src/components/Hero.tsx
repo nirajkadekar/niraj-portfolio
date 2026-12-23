@@ -3,8 +3,8 @@
 import Image from "next/image";
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
 import { ArrowDown, Download, Github, Linkedin, Mail, MapPin } from "lucide-react";
-import { lensInfo, profile, type Lens } from "@/data/content";
-import { lensColor, lenses, useLens } from "./lens";
+import { lensInfo, profile, type Focus } from "@/data/content";
+import { focuses, lensColor, useLens } from "./lens";
 import { DotField, Magnetic } from "./Motion";
 
 export default function Hero() {
@@ -42,21 +42,21 @@ export default function Hero() {
 
           <div className="mt-8">
             <p className="mb-3 text-mute" id="lens-label">
-              Pick a side of my work:
+              What I do. Pick a side to see more:
             </p>
             <div
               role="tablist"
               aria-labelledby="lens-label"
-              className="flex flex-wrap gap-x-7 gap-y-2"
+              className="flex flex-wrap gap-x-5 gap-y-2 sm:gap-x-7"
               onKeyDown={(e) => {
                 if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-                const i = lenses.indexOf(lens);
-                const next = lenses[(i + (e.key === "ArrowRight" ? 1 : lenses.length - 1)) % lenses.length];
+                const i = focuses.indexOf(lens);
+                const next = focuses[(i + (e.key === "ArrowRight" ? 1 : focuses.length - 1)) % focuses.length];
                 setLens(next);
                 (e.currentTarget.querySelector(`[data-lens="${next}"]`) as HTMLElement | null)?.focus();
               }}
             >
-              {lenses.map((l) => {
+              {focuses.map((l) => {
                 const active = l === lens;
                 return (
                   <button
@@ -67,7 +67,7 @@ export default function Hero() {
                     aria-selected={active}
                     aria-controls="lens-panel"
                     onClick={() => setLens(l)}
-                    className="group relative pb-2 font-display text-[clamp(1.75rem,4.2vw,2.75rem)] font-semibold tracking-tight transition-colors"
+                    className="group relative pb-2 font-display text-[clamp(1.5rem,4.2vw,2.75rem)] font-semibold tracking-tight transition-colors"
                     style={{ color: active ? lensColor[l] : "#5B6886" }}
                   >
                     <span className="group-hover:text-fog/80">{lensInfo[l].label}</span>
@@ -150,7 +150,7 @@ export default function Hero() {
   );
 }
 
-function HeroVisual({ lens }: { lens: Lens }) {
+function HeroVisual({ lens }: { lens: Focus }) {
   const reduce = useReducedMotion();
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -209,6 +209,7 @@ function HeroVisual({ lens }: { lens: Lens }) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
           >
+            {lens === "all" && <OverviewPanel />}
             {lens === "build" && <BuildPanel />}
             {lens === "measure" && <MeasurePanel />}
             {lens === "grow" && <GrowPanel />}
@@ -217,6 +218,31 @@ function HeroVisual({ lens }: { lens: Lens }) {
       </div>
       </motion.div>
     </motion.div>
+  );
+}
+
+function OverviewPanel() {
+  const items = [
+    { name: "Analytics", detail: "GA4 · KPIs · dashboards", color: lensColor.measure },
+    { name: "Development", detail: "Web apps · AI tools", color: lensColor.build },
+    { name: "Marketing", detail: "Google & Meta ads · SEO", color: lensColor.grow },
+    { name: "Operations", detail: "Coordination · QA", color: lensColor.all },
+  ];
+  return (
+    <div>
+      <p className="mb-3 text-sm text-mute">Areas I&apos;ve worked in</p>
+      <ul className="space-y-2.5">
+        {items.map((it) => (
+          <li key={it.name} className="flex items-baseline justify-between gap-3">
+            <span className="flex shrink-0 items-center gap-2.5 font-medium">
+              <span className="h-2 w-2 rounded-full" style={{ background: it.color }} aria-hidden />
+              {it.name}
+            </span>
+            <span className="text-right text-sm text-mute">{it.detail}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 

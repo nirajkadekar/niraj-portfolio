@@ -5,8 +5,15 @@
 // ─────────────────────────────────────────────────────────────
 
 export type Lens = "build" | "measure" | "grow";
+/** What the page is showing: one side of the work, or everything (the default). */
+export type Focus = Lens | "all";
 
-export const lensInfo: Record<Lens, { label: string; verb: string; line: string }> = {
+export const lensInfo: Record<Focus, { label: string; verb: string; line: string }> = {
+  all: {
+    label: "All",
+    verb: "I work across all of it",
+    line: "Analytics, software, marketing and day-to-day operations.",
+  },
   build: {
     label: "Build",
     verb: "I build",
@@ -35,7 +42,7 @@ export const profile = {
   github: "https://github.com/nirajkadekar",
   photo: "/images/niraj.jpg",
   intro:
-    "Entry-level candidate and Computer Science & IT graduate (July 2026) from PCCOE&R, Pune, with intern-level experience across software, analytics and marketing. I've helped build a café's ordering system, co-authored a paper on an AI resume tool, and run ad campaigns for real clients. I like work where the code, the data and the customer all meet.",
+    "Entry-level candidate and Computer Science & IT graduate (July 2026) from PCCOE&R, Pune, with intern-level experience across analytics, software, marketing and operations. I've helped build a café's ordering system, co-authored a paper on an AI resume tool, and run ad campaigns for real clients. I like work where the code, the data and the customer all meet.",
   status: "Fresher · Open to entry-level analyst, developer and marketing roles",
   cvs: [
     { label: "Main CV (tech & analytics)", file: "/cv/Niraj_Kadekar_CV.pdf" },
@@ -102,6 +109,59 @@ export const projects: Project[] = [
       "81% accuracy in spotting missing sections",
     ],
     links: [{ label: "Live demo", href: "https://resgenie-frontend.onrender.com/", note: "Free hosting, may take a minute to wake up" }],
+  },
+  {
+    id: "client-campaigns",
+    title: "Lead campaigns for clients",
+    summary: "Google and Meta ad campaigns, SEO and analytics for three small-business clients.",
+    lenses: ["grow", "measure"],
+    context: "Ekavex Solutions",
+    year: "2026",
+    role: "Campaign setup, daily optimisation, analytics",
+    stack: ["Google Ads", "Meta Ads", "Google Analytics 4", "SEO"],
+    visual: "campaign",
+    gallery: [],
+    problem:
+      "Small businesses wanted steady leads from ads without wasting budget, and they wanted to see where results came from.",
+    did: [
+      "Set up and ran Google and Meta ad campaigns for three clients, including an award-winning interior design studio",
+      "Checked live campaigns regularly and adjusted them based on what the data showed",
+      "Used Google Analytics to track customer behaviour and which sources brought leads",
+      "Did SEO analysis and optimised resource pages for better search visibility",
+    ],
+    outcome: [
+      "One client's campaign averaged about 40 leads a day",
+      "The same campaign passed 20,000 views",
+    ],
+    links: [],
+  },
+  {
+    id: "chatpata-royale",
+    title: "Chatpata Royale",
+    summary: "A full digital marketing plan and website for a made-up premium healthy street-food brand.",
+    lenses: ["grow", "measure", "build"],
+    context: "Capstone, BITSoM × Masai",
+    year: "2026",
+    role: "Website, SEO, Google Ads plan, analytics and reputation strategy",
+    stack: ["Website build", "SEO audit", "Google Ads", "Meta Ads", "GA4", "Looker Studio"],
+    cover: "/images/cr-hero.jpg",
+    gallery: [
+      { src: "/images/cr-hero.jpg", caption: "The brand website I built" },
+      { src: "/images/cr-menu.jpg", caption: "Filterable menu with calories and protein on every dish" },
+    ],
+    problem:
+      "Launch a new 'healthy street food on wheels' brand in Indian metros, from positioning all the way to measurement.",
+    did: [
+      "Built the brand website and landing page, then changed it to drive more traffic",
+      "Researched competitors like EatFit, Haldiram's and Chaayos, and built audience segments and personas",
+      "Ran an SEO audit, did keyword research and planned Google Ads campaigns with bidding strategies",
+      "Owned analytics: KPI targets (CTR, CPC, CPA, ROAS), 12 tracked conversion events and a dashboard design",
+      "Wrote the reputation plan: stakeholder map, an 8-step review response process and an escalation matrix",
+    ],
+    outcome: [
+      "A complete plan covering the website, SEO, paid ads, social, reputation and analytics",
+    ],
+    links: [{ label: "Visit the website", href: "https://chatpata-royal-web.lovable.app/" }],
   },
   {
     id: "my-society",
@@ -180,59 +240,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "client-campaigns",
-    title: "Lead campaigns for clients",
-    summary: "Google and Meta ad campaigns, SEO and analytics for three small-business clients.",
-    lenses: ["grow", "measure"],
-    context: "Ekavex Solutions",
-    year: "2026",
-    role: "Campaign setup, daily optimisation, analytics",
-    stack: ["Google Ads", "Meta Ads", "Google Analytics 4", "SEO"],
-    visual: "campaign",
-    gallery: [],
-    problem:
-      "Small businesses wanted steady leads from ads without wasting budget, and they wanted to see where results came from.",
-    did: [
-      "Set up and ran Google and Meta ad campaigns for three clients, including an award-winning interior design studio",
-      "Checked live campaigns regularly and adjusted them based on what the data showed",
-      "Used Google Analytics to track customer behaviour and which sources brought leads",
-      "Did SEO analysis and optimised resource pages for better search visibility",
-    ],
-    outcome: [
-      "One client's campaign averaged about 40 leads a day",
-      "The same campaign passed 20,000 views",
-    ],
-    links: [],
-  },
-  {
-    id: "chatpata-royale",
-    title: "Chatpata Royale",
-    summary: "A full digital marketing plan and website for a made-up premium healthy street-food brand.",
-    lenses: ["grow", "measure", "build"],
-    context: "Capstone, BITSoM × Masai",
-    year: "2026",
-    role: "Website, SEO, Google Ads plan, analytics and reputation strategy",
-    stack: ["Website build", "SEO audit", "Google Ads", "Meta Ads", "GA4", "Looker Studio"],
-    cover: "/images/cr-hero.jpg",
-    gallery: [
-      { src: "/images/cr-hero.jpg", caption: "The brand website I built" },
-      { src: "/images/cr-menu.jpg", caption: "Filterable menu with calories and protein on every dish" },
-    ],
-    problem:
-      "Launch a new 'healthy street food on wheels' brand in Indian metros, from positioning all the way to measurement.",
-    did: [
-      "Built the brand website and landing page, then changed it to drive more traffic",
-      "Researched competitors like EatFit, Haldiram's and Chaayos, and built audience segments and personas",
-      "Ran an SEO audit, did keyword research and planned Google Ads campaigns with bidding strategies",
-      "Owned analytics: KPI targets (CTR, CPC, CPA, ROAS), 12 tracked conversion events and a dashboard design",
-      "Wrote the reputation plan: stakeholder map, an 8-step review response process and an escalation matrix",
-    ],
-    outcome: [
-      "A complete plan covering the website, SEO, paid ads, social, reputation and analytics",
-    ],
-    links: [{ label: "Visit the website", href: "https://chatpata-royal-web.lovable.app/" }],
-  },
-  {
     id: "border-surveillance",
     title: "Border surveillance system",
     summary: "A Raspberry Pi camera that spots people near a fence and alerts a control room.",
@@ -263,9 +270,9 @@ export const experience = [
     title: "Associate",
     org: "Ekavex Solutions",
     points: [
-      "Helped build the café POS system with KOT routing, Pine Labs payments and inventory",
       "Ran Google and Meta campaigns for clients; one averaged about 40 leads a day",
       "Handled project coordination, QA checks, landing pages and sales support",
+      "Helped build the café POS system with KOT routing, Pine Labs payments and inventory",
     ],
     lenses: ["build", "grow", "measure"] as Lens[],
   },
@@ -297,6 +304,8 @@ export const skills: Record<Lens, string[]> = {
   measure: ["Google Analytics 4", "KPI design (CTR, CPC, CPA, ROAS)", "Funnel analysis", "Dashboards", "Data visualisation", "Business analytics"],
   grow: ["Google Ads", "Meta Ads", "SEO", "Social media strategy", "Competitor research", "Audience personas", "Email marketing", "Content strategy"],
 };
+
+export const operations = ["Project coordination", "QA checks", "UI/UX reviews", "Sales support"];
 
 export const education = [
   { title: "B.E., Computer Science & IT", place: "PCCOE&R, Pune", when: "2023 – 2026", score: "CGPA 7.79" },

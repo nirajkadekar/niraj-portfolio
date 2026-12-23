@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, animate, motion, useInView, useMotionValue, useReducedMotion, useSpring } from "motion/react";
 import { ArrowUp } from "lucide-react";
-import { skills } from "@/data/content";
-import { lensColor, lenses } from "./lens";
+import { operations, skills } from "@/data/content";
+import { lensColor } from "./lens";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -204,7 +204,11 @@ export function DotField({ color }: { color: string }) {
 
 /** Endless strip of skills. Pauses on hover. The full list is in the Skills section. */
 export function SkillStrip() {
-  const items = lenses.flatMap((l) => skills[l].slice(0, 6).map((name) => ({ name, color: lensColor[l] })));
+  // mixed on purpose, so no single kind of work dominates
+  const items = [0, 1, 2, 3, 4].flatMap((i) => [
+    ...(["measure", "build", "grow"] as const).map((l) => ({ name: skills[l][i], color: lensColor[l] })),
+    ...(operations[i] ? [{ name: operations[i], color: lensColor.all }] : []),
+  ]);
   return (
     <div className="marquee overflow-hidden border-t border-line/60 py-5" aria-hidden>
       <div className="marquee-track flex w-max">

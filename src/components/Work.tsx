@@ -4,12 +4,12 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
-import { lensInfo, projects, type Lens, type Project } from "@/data/content";
+import { lensInfo, projects, type Focus, type Lens, type Project } from "@/data/content";
 import { lensColor, lenses, useLens } from "./lens";
 import { CountUp, Heading, Reveal } from "./Motion";
 import { CampaignVisual, PosVisual } from "./Visuals";
 
-type Filter = Lens | "all";
+type Filter = Focus;
 
 export default function Work() {
   const { lens } = useLens();

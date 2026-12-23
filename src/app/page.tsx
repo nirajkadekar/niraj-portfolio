@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { MotionConfig } from "motion/react";
-import type { Lens } from "@/data/content";
+import type { Focus } from "@/data/content";
 import { LensContext, lensColor } from "@/components/lens";
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
@@ -15,7 +15,7 @@ import { ScrollProgress, SmoothScroll } from "@/components/Effects";
 import { BackToTop, SkillStrip } from "@/components/Motion";
 
 export default function Page() {
-  const [lens, setLens] = useState<Lens>("build");
+  const [lens, setLens] = useState<Focus>("all");
 
   // the active lens colour drives focus rings, selection and accents across the page
   useEffect(() => {

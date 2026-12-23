@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { lensInfo, skills } from "@/data/content";
+import { lensInfo, operations, skills } from "@/data/content";
 import { lensColor, lenses, useLens } from "./lens";
 import { Heading, Reveal } from "./Motion";
 
@@ -15,12 +15,12 @@ export default function Skills() {
 
         <div className="mt-12 grid gap-4 md:grid-cols-3">
           {lenses.map((l, col) => {
-            const active = l === lens;
+            const active = lens === "all" || l === lens;
             return (
               <Reveal key={l} delay={col * 0.1}>
               <button
                 onClick={() => setLens(l)}
-                aria-pressed={active}
+                aria-pressed={l === lens}
                 className="flex h-full w-full flex-col justify-start rounded-3xl border p-6 text-left transition-[color,background-color,border-color,transform] duration-300 hover:-translate-y-1 active:scale-[0.99] sm:p-7"
                 style={{
                   borderColor: active ? lensColor[l] : "#26324F",
@@ -53,7 +53,10 @@ export default function Skills() {
             );
           })}
         </div>
-        <p className="mt-6 text-mute">Languages: English, Hindi, Marathi, Kannada.</p>
+        <p className="mt-6">
+          <span className="font-medium">Operations:</span> <span className="text-fog/85">{operations.join(", ")}</span>
+        </p>
+        <p className="mt-2 text-mute">Languages: English, Hindi, Marathi, Kannada.</p>
       </div>
     </section>
   );
