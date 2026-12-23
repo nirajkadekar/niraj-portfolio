@@ -57,7 +57,7 @@ export type Project = {
   role: string;
   stack: string[];
   cover?: string;
-  visual?: "pos" | "campaign"; // drawn illustration instead of a photo
+  visual?: "pos" | "campaign" | "society"; // drawn illustration instead of a photo
   gallery: { src: string; caption: string }[];
   problem: string;
   did: string[];
@@ -98,6 +98,35 @@ export const projects: Project[] = [
       "81% accuracy in spotting missing sections",
     ],
     links: [{ label: "Live demo", href: "https://resgenie-frontend.onrender.com/", note: "Free hosting, may take a minute to wake up" }],
+  },
+  {
+    id: "my-society",
+    title: "My Society",
+    summary: "A maintenance app for a housing society: monthly bills for every flat, receipts for residents and a dashboard for the committee.",
+    lenses: ["build"],
+    context: "Personal project",
+    year: "2026",
+    role: "Design, development and deployment",
+    stack: ["Next.js", "React", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS", "Razorpay API", "Vercel"],
+    visual: "society",
+    featured: true,
+    gallery: [],
+    problem:
+      "A society committee has to bill every flat each month, track who has paid and give receipts. Residents need one place to see what they owe.",
+    did: [
+      "Committee side: add flats and members, set the monthly amount, create a month's bills for all flats in one step and see what is collected or pending",
+      "Resident side: phone-number sign-in, this month's bill, past bills and receipts, a guided tour, and light or dark themes",
+      "Database rules in Supabase so residents can only read their own flat's bills and payments",
+      "Wrote the Razorpay payment flow, where a bill is marked paid only after a verified server message. It is ready to switch on once the payment account is connected",
+      "Made it installable on phones and packaged it as an Android app",
+    ],
+    outcome: [
+      "Live on the web, with separate sign-ins for residents and the committee",
+      "Creating bills twice for the same month never duplicates them",
+    ],
+    links: [
+      { label: "Open the app", href: "https://my-society-eta.vercel.app", note: "Sign-in only: accounts are created by the committee" },
+    ],
   },
   {
     id: "bread-chapter",

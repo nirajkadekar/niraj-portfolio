@@ -229,6 +229,7 @@ function HeroVisual({ lens }: { lens: Lens }) {
 
 function BuildPanel() {
   const items = [
+    { name: "My Society", detail: "Next.js · Supabase" },
     { name: "Café POS", detail: "Helped build · Next.js" },
     { name: "ResGenie", detail: "React · Node.js · LLM APIs" },
     { name: "Border surveillance", detail: "Python · Raspberry Pi" },

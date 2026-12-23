@@ -7,7 +7,7 @@ import { ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { lensInfo, projects, type Lens, type Project } from "@/data/content";
 import { lensColor, lenses, useLens } from "./lens";
 import { CountUp, Heading, Reveal } from "./Motion";
-import { CampaignVisual, PosVisual } from "./Visuals";
+import { CampaignVisual, PosVisual, SocietyVisual } from "./Visuals";
 
 type Filter = Lens | "all";
 
@@ -108,6 +108,7 @@ function LensTags({ items }: { items: Lens[] }) {
 
 function Cover({ project, large = false }: { project: Project; large?: boolean }) {
   if (project.visual === "pos") return <PosVisual large={large} />;
+  if (project.visual === "society") return <SocietyVisual large={large} />;
   if (project.visual === "campaign") return <CampaignVisual large={large} />;
   return (
     <Image

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import { ChefHat, CreditCard, LayoutGrid, Receipt, Utensils } from "lucide-react";
+import { Check, ChefHat, Clock, CreditCard, LayoutGrid, Receipt, Utensils } from "lucide-react";
 
 /** Drawn diagram of the café POS order flow (no screenshots available yet). */
 export function PosVisual({ large = false }: { large?: boolean }) {
@@ -135,6 +135,66 @@ export function CampaignVisual({ large = false }: { large?: boolean }) {
           </ul>
         </div>
       </div>
+    </div>
+  );
+}
+
+const flats = [
+  { flat: "A-101", paid: true },
+  { flat: "A-102", paid: true },
+  { flat: "A-103", paid: false },
+  { flat: "B-201", paid: true },
+];
+
+/** Illustration of the society app with made-up flats. Real resident data stays private. */
+export function SocietyVisual({ large = false }: { large?: boolean }) {
+  const reduce = useReducedMotion();
+  return (
+    <div className={`flex h-full w-full flex-col justify-center bg-deep ${large ? "p-4 lg:p-8" : "p-4 lg:p-6"}`}>
+      <div className="grid grid-cols-2 gap-3 lg:gap-5">
+        <div className="flex flex-col justify-between rounded-2xl border border-build/40 bg-build/10 p-3 lg:p-5">
+          <div>
+            <p className="text-[11px] text-mute lg:text-sm">Flat A-103 · this month</p>
+            <p className="mt-1 font-display text-2xl font-bold lg:text-4xl">₹1,500</p>
+            <p className="mt-1 text-[11px] text-mute lg:text-sm">Pay by the 10th</p>
+          </div>
+          <p className="mt-3 rounded-lg bg-build py-1.5 text-center text-xs font-medium text-ink lg:text-sm">Pay now</p>
+        </div>
+        <div>
+          <div className="mb-2 flex justify-between text-[11px] lg:text-sm">
+            <span className="font-medium">Collection</span>
+            <span className="text-mute">3 of 4 paid</span>
+          </div>
+          <div className="h-1.5 rounded-full bg-line/60">
+            <motion.div
+              className="h-1.5 rounded-full bg-measure"
+              initial={{ width: 0 }}
+              whileInView={{ width: "75%" }}
+              viewport={{ once: true }}
+              transition={{ duration: reduce ? 0 : 0.9, ease: "easeOut" }}
+            />
+          </div>
+          <ul className="mt-2 space-y-1 lg:mt-3 lg:space-y-1.5">
+            {flats.map((f, i) => (
+              <motion.li
+                key={f.flat}
+                className="flex items-center justify-between rounded-lg border border-line bg-panel/60 px-2 py-1 text-[11px] lg:px-3 lg:py-1.5 lg:text-sm"
+                initial={{ opacity: 0, x: 12 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.35, delay: 0.2 + i * 0.1 }}
+              >
+                <span>{f.flat}</span>
+                <span className={`inline-flex items-center gap-1 ${f.paid ? "text-measure" : "text-grow"}`}>
+                  {f.paid ? <Check size={12} aria-hidden /> : <Clock size={12} aria-hidden />}
+                  {f.paid ? "Paid" : "Unpaid"}
+                </span>
+              </motion.li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <p className="mt-2 text-xs text-mute lg:mt-3">Illustration with sample data, not a screenshot</p>
     </div>
   );
 }
