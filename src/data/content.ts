@@ -57,7 +57,7 @@ export type Project = {
   role: string;
   stack: string[];
   cover?: string;
-  visual?: "pos" | "campaign" | "society"; // drawn illustration instead of a photo
+  visual?: "pos" | "campaign"; // drawn illustration instead of a photo
   gallery: { src: string; caption: string }[];
   problem: string;
   did: string[];
@@ -108,9 +108,13 @@ export const projects: Project[] = [
     year: "2026",
     role: "Design, development and deployment",
     stack: ["Next.js", "React", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS", "Razorpay API", "Vercel"],
-    visual: "society",
+    cover: "/images/ms-cover.jpg",
     featured: true,
-    gallery: [],
+    gallery: [
+      { src: "/images/ms-dashboard.jpg", caption: "Committee dashboard: flats, members and the month's collection" },
+      { src: "/images/ms-home.jpg", caption: "Resident home page, with the name hidden for privacy" },
+      { src: "/images/ms-bills.jpg", caption: "Creating a month's bills for every flat in one step" },
+    ],
     problem:
       "A society committee has to bill every flat each month, track who has paid and give receipts. Residents need one place to see what they owe.",
     did: [
