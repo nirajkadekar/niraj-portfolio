@@ -59,7 +59,11 @@ export type Project = {
   cover?: string;
   visual?: "pos" | "campaign"; // drawn illustration instead of a photo
   gallery: { src: string; caption: string }[];
+  about?: string; // what it is, for projects people can't try themselves
   problem: string;
+  how?: { title: string; text: string }[]; // step-by-step walkthrough
+  built?: { title: string; text: string }[]; // technical choices
+  next?: string; // what isn't finished yet
   did: string[];
   outcome: string[];
   links: { label: string; href: string; note?: string }[];
@@ -115,21 +119,37 @@ export const projects: Project[] = [
       { src: "/images/ms-home.jpg", caption: "Resident home page, with the name hidden for privacy" },
       { src: "/images/ms-bills.jpg", caption: "Creating a month's bills for every flat in one step" },
     ],
+    about:
+      "My Society is a web app that a housing society uses to run its monthly maintenance. It has two sides: the committee manages flats, people and bills, and residents sign in to see what their flat owes and what has been paid. It works in any browser and can be installed on a phone like an app.",
     problem:
       "A society committee has to bill every flat each month, track who has paid and give receipts. Residents need one place to see what they owe.",
     did: [
       "Committee side: add flats and members, set the monthly amount, create a month's bills for all flats in one step and see what is collected or pending",
       "Resident side: phone-number sign-in, this month's bill, past bills and receipts, a guided tour, and light or dark themes",
-      "Database rules in Supabase so residents can only read their own flat's bills and payments",
-      "Wrote the Razorpay payment flow, where a bill is marked paid only after a verified server message. It is ready to switch on once the payment account is connected",
+      "Database design, access rules and the Razorpay payment flow",
       "Made it installable on phones and packaged it as an Android app",
     ],
     outcome: [
       "Live on the web, with separate sign-ins for residents and the committee",
-      "Creating bills twice for the same month never duplicates them",
+      "Billing every flat for the month takes one click",
     ],
+    how: [
+      { title: "The committee adds flats and people", text: "Each flat can have up to three people: owner, family or tenant. The committee creates every account, so strangers can't sign up." },
+      { title: "Residents sign in", text: "They use their mobile number and a temporary password, then choose their own password the first time." },
+      { title: "The committee creates the month's bills", text: "One click bills every active flat, using the society's standard amount or a special amount for that flat." },
+      { title: "Residents see what they owe", text: "The home page shows this month's amount and due date. Past bills and receipt details are on their own page." },
+      { title: "A payment is confirmed", text: "The payment flow opens Razorpay for UPI, card or net banking. The bill turns to paid only when Razorpay confirms it to the server." },
+      { title: "The committee tracks collection", text: "The dashboard shows how much is collected, how much is pending and how many flats have paid." },
+    ],
+    built: [
+      { title: "Private by design", text: "Access rules sit in the database itself, so a resident can only read their own flat's bills and payments." },
+      { title: "No double billing", text: "A flat can have only one bill per month, so creating bills twice never makes duplicates." },
+      { title: "Payments that can't be faked", text: "The browser can't mark a bill as paid. Only a signed message from Razorpay can, and repeat messages are ignored." },
+      { title: "Accurate money and dates", text: "Amounts are stored in whole paise to avoid rounding errors, and due dates always follow Indian time." },
+    ],
+    next: "Online payments are written but not switched on yet, as the Razorpay account still has to be connected. Late fees, cash payments, notices and PDF receipts are planned.",
     links: [
-      { label: "Open the app", href: "https://my-society-eta.vercel.app", note: "Sign-in only: accounts are created by the committee" },
+      { label: "Open my-society-eta.vercel.app", href: "https://my-society-eta.vercel.app", note: "Sign-in only, as accounts are created by the committee. The code is private; I'm happy to walk through it." },
     ],
   },
   {

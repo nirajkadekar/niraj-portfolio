@@ -232,6 +232,21 @@ function CaseStudy({ project, onClose }: { project: Project; onClose: () => void
           <p className="mt-2 text-mute">
             {project.context}, {project.year}
           </p>
+          {project.links.length > 0 && (
+            <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
+              {project.links.map((l) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 py-1 font-medium accent-text underline-offset-4 hover:underline"
+                >
+                  {l.label} <ArrowUpRight size={17} aria-hidden />
+                </a>
+              ))}
+            </p>
+          )}
 
           <div className="mt-8 overflow-hidden rounded-2xl border border-line">
             {hasGallery ? (
@@ -316,8 +331,46 @@ function CaseStudy({ project, onClose }: { project: Project; onClose: () => void
             </div>
           </dl>
 
-          <h3 className="mt-12 font-display text-2xl font-semibold">The problem</h3>
+          {project.about && (
+            <>
+              <h3 className="mt-12 font-display text-2xl font-semibold">What it is</h3>
+              <p className="mt-3 max-w-prose text-fog/85">{project.about}</p>
+            </>
+          )}
+
+          <h3 className={`font-display text-2xl font-semibold ${project.about ? "mt-10" : "mt-12"}`}>The problem</h3>
           <p className="mt-3 max-w-prose text-fog/85">{project.problem}</p>
+
+          {project.how && (
+            <>
+              <h3 className="mt-10 font-display text-2xl font-semibold">How it works</h3>
+              <ol className="mt-5 max-w-prose">
+                {project.how.map((s, i) => (
+                  <motion.li
+                    key={s.title}
+                    className="relative flex gap-4 pb-6 last:pb-0"
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.4 }}
+                  >
+                    {i < project.how!.length - 1 && <span className="absolute bottom-0 left-4 top-8 w-px bg-line" aria-hidden />}
+                    <span
+                      className="grid h-8 w-8 shrink-0 place-items-center rounded-full border bg-ink text-sm font-semibold accent-text"
+                      style={{ borderColor: "var(--accent)" }}
+                      aria-hidden
+                    >
+                      {i + 1}
+                    </span>
+                    <div>
+                      <h4 className="pt-0.5 font-medium">{s.title}</h4>
+                      <p className="mt-1 text-fog/85">{s.text}</p>
+                    </div>
+                  </motion.li>
+                ))}
+              </ol>
+            </>
+          )}
 
           <h3 className="mt-10 font-display text-2xl font-semibold">What I did</h3>
           <ul className="mt-3 max-w-prose space-y-2.5">
@@ -329,6 +382,20 @@ function CaseStudy({ project, onClose }: { project: Project; onClose: () => void
             ))}
           </ul>
 
+          {project.built && (
+            <>
+              <h3 className="mt-10 font-display text-2xl font-semibold">How it&apos;s built</h3>
+              <dl className="mt-4 grid gap-3 sm:grid-cols-2">
+                {project.built.map((b) => (
+                  <div key={b.title} className="rounded-xl border border-line bg-panel/40 p-4">
+                    <dt className="font-medium">{b.title}</dt>
+                    <dd className="mt-1 text-[15px] text-fog/85">{b.text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </>
+          )}
+
           <h3 className="mt-10 font-display text-2xl font-semibold">Results</h3>
           <ul className="mt-3 max-w-prose space-y-2.5">
             {project.outcome.map((o) => (
@@ -337,6 +404,13 @@ function CaseStudy({ project, onClose }: { project: Project; onClose: () => void
               </li>
             ))}
           </ul>
+
+          {project.next && (
+            <>
+              <h3 className="mt-10 font-display text-2xl font-semibold">What&apos;s next</h3>
+              <p className="mt-3 max-w-prose text-fog/85">{project.next}</p>
+            </>
+          )}
 
           {project.links.length > 0 && (
             <div className="mt-10 flex flex-wrap gap-4">
